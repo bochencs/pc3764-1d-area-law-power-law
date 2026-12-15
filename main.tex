@@ -1,0 +1,180 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\Var}{\operatorname{Var}}
+\title{An entropy area law for gapped spin chains with\\ two-body decay exponent greater than $3/2$}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound interval entropy using a sum of Euclidean interaction-row norms across each cut. The gap controls fourth moments of centered rows. Clipping these rows and adding one-sided positive penalties gives a variational upper Hamiltonian with only adjacent-block couplings. Optimized nested filters then produce a low-energy vector. A variance estimate for the original Schmidt information transfers the resulting rank control without a dimension-dependent continuity bound.
+\end{abstract}
+
+\section{Statement and strategy}
+\begin{theorem}\label{thm}
+On $n$ sites of dimension $d$, let $H=\sum_i h_i+\sum_{i<j}h_{ij}$ have Hermitian terms supported on the indicated sites, with $\norm{h_i}\le J_0$ and $\norm{h_{ij}}\le J(j-i)^{-\alpha}$. Suppose $\alpha>3/2$ and the ground state $\Om$ is unique with gap at least $\gamma>0$. Then for every interval $I$,
+\[
+ S(\rho_I)\le C(d,J_0,J,\alpha,\gamma),\qquad
+ \rho_I=\tr_{I^c}|\Om\rangle\langle\Om|.
+\]
+No symmetry, frustration condition or gap for subchains is required. Logs are natural.
+\end{theorem}
+
+For general two-body spin interactions the power-law guarantees in \cite{KS,Liu} require $\alpha>2$. Special fermionic hopping terms admit the threshold $3/2$ already in \cite[Supplementary Lemma~2]{KS}. The absolute cut sum can grow as $\sum_{r\le n}r^{1-\alpha}$. We use a row bound instead of an operator-norm bound on the cut. To apply the nested optimization and pinning method of \cite[Sec.~3.2]{filters}, we make each term cross at most one chosen cut. The replacement costs little in the original ground state and can only raise the energy of any trial vector.
+
+Shift the ground energy to zero. Write $\av{\cdot}$ for expectation in $\Om$ and set
+\[
+ g=J_0+2J\sum_{r\ge1}r^{-\alpha},\qquad D=8g/\gamma.
+\]
+Scalar shifts are omitted in commutators. For disjoint ordered blocks $U<V$, expand the interaction between them in a Hermitian Hilbert--Schmidt orthonormal basis on each left site. Each basis element $A$ has norm at most one. For each site and basis index this gives a row
+\[
+ A\otimes B_0,\qquad B_0=\sum_{j\in V}b_j,\qquad
+ \norm{b_j}\le dJ(j-i)^{-\alpha},\qquad s=\Big(\sum_j\norm{b_j}^2\Big)^{1/2}.
+\]
+Indeed $b_j$ is the partial trace of $(A\otimes\id)h_{ij}$ over $i$, Hermitian by partial cyclicity. Write $B=B_0-\av{B_0}\id$, moving the mean to a left-only term. Omit zero rows. With at least $L$ intervening sites, the sum of $s$ over the rows is at most
+\begin{equation}\label{rows}
+ W_L=d^3J\sum_{t\ge1}\Big(\sum_{r\ge L+t}r^{-2\alpha}\Big)^{1/2},\qquad W=W_0.
+\end{equation}
+Here $t$ counts sites from the right end of $U$, starting at one. The summand without the prefactor is $O((L+t)^{1/2-\alpha})$, so $W<\infty$ and $W_L=O((1+L)^{3/2-\alpha})$ for fixed $\alpha>3/2$. Only this step requires that threshold.
+
+\section{Two consequences of the original gap}
+For every Hermitian $F$ the spectral theorem gives
+\begin{equation}\label{gap}
+ \gamma\Var_\Om F\le \av{FHF}=\tfrac12\av{[F,[H,F]]}.
+\end{equation}
+For a centered row put $C_B=[B,[H,B]]$. Scalar shifts drop out. With absent coefficients set to zero, $|Z|\le2$ gives
+\[
+ \norm{C_B}\le4\sum_Z\norm{h_Z}\Big(\sum_{j\in Z}\norm{b_j}\Big)^2
+ \le8\sum_j\norm{b_j}^2\sum_{Z\ni j}\norm{h_Z}\le8gs^2.
+\]
+We claim
+\begin{equation}\label{mom}
+ \av{B^2}\le Ds^2,\qquad \av{B^4}\le4D^2s^4.
+\end{equation}
+Set $v=\av{B^2}$ and $y=\sqrt{\av{B^4}}$. By centering and \eqref{gap}, $v\le\norm{C_B}/(2\gamma)\le Ds^2/2$. The product rule gives $[B,[H,B^2]]=C_B B+B C_B$, hence
+\[
+ [B^2,[H,B^2]]=2BC_B B+B^2 C_B+C_B B^2.
+\]
+Since $\norm{B\Om}^2=v$ and $\norm{B^2\Om}=y$, Cauchy--Schwarz gives
+\[
+ |\av{BC_B B}|\le\norm{C_B}v,\qquad
+ |\av{B^2 C_B}|=|\av{C_B B^2}|\le\norm{C_B}y.
+\]
+Applying \eqref{gap} to $B^2$ therefore yields
+\begin{align*}
+ \gamma(y^2-v^2)&\le\tfrac12\big(2\av{BC_B B}+\av{B^2 C_B}+\av{C_B B^2}\big)\\
+ &\le\tfrac12\norm{C_B}(2v+y+y)=\norm{C_B}(v+y).
+\end{align*}
+If $v+y>0$, division gives $y\le v+\norm{C_B}/\gamma\le 2Ds^2$. This also holds when $v+y=0$, proving \eqref{mom}.
+
+For any prefix $X$, let $p_u>0$ be its nonzero Schmidt probabilities and let $K$ act on the left Schmidt vectors by $-\log p_u$, extended by zero on the kernel. Then
+\begin{equation}\label{info}
+ \Var_\Om K\le V_*:=4\sqrt D\,W/\gamma.
+\end{equation}
+Indeed in \eqref{gap} terms on the right commute with $K$, and left-only double commutators have zero expectation since $[K,\rho_X]=0$. For a centered crossing row, the absolute contribution to the right side is at most
+\[
+ \tfrac12\sum_{u,v}\sqrt{p_up_v}\log^2(p_u/p_v)\,|A_{uv} B_{uv}|,
+\]
+using the respective Schmidt bases. The scalar weight before $|A_{uv}B_{uv}|$, excluding $1/2$, is at most $4(p_u+p_v)$ by $z^2\le2\cosh z$ with $z=\tfrac12\log(p_u/p_v)$. For the $p_u$ sum Cauchy--Schwarz gives at most $\sqrt{\av{A^2}\av{B^2}}$, and likewise for $p_v$. Equations \eqref{rows} and \eqref{mom} give \eqref{info}.
+
+\section{A one-sided block replacement}
+Choose an integer $m\ge2$ and then an integer $L\ge1$ so large that
+\begin{equation}\label{choice}
+ (8D^2+4)W/\sqrt m+2\sqrt D\,m^2 W_L\le\gamma/64.
+\end{equation}
+Fix a nonempty prefix $X$. If there are at most $(m-1)L$ sites to its right, purity already bounds its entropy by $b=(m-1)L\log d$. Otherwise form $m+1$ consecutive blocks: $X$, then $m-1$ blocks of length $L$, then the remainder. Write $X_j$ for the union of the first $j$ blocks, $1\le j\le m$.
+
+Keep all within-block terms and all row means. For each centered row between different blocks put $T=\sqrt m$ and let $F$ be $B$ spectrally clipped to $[-Ts,Ts]$ for adjacent blocks, and zero otherwise. Replace
+\[
+ A\otimes B\quad\longmapsto\quad A\otimes F+\id\otimes |B-F|.
+\]
+The resulting $G$ satisfies $G\ge H$, since the difference per row lies between zero and $2\id\otimes|B-F|$ by simultaneous diagonalization on the two factors. For adjacent blocks $|B-F|\le B^4/(Ts)^3$; otherwise $\av{|B|}\le\sqrt D s$. Consequently
+\begin{equation}\label{cost}
+ 0\le E:=\min\operatorname{spec}G\le\av G\le 8D^2mW/T^3+2\sqrt D\,m^2W_L.
+\end{equation}
+There are $m$ adjacent and at most $m^2$ nonadjacent block pairs. Each nonadjacent pair has a full intervening block of length $L$. Every remaining two-block term crosses just one selected cut, with sum of products of factor norms at most $TW$ per cut. The single-block terms, including the penalties, need no norm bound.
+
+\section{Nested filters on the replacement}
+Let $\psi$ be any normalized ground vector of $G$. Put $a=2/m$, $q=2/a=m$, and $D_j=\dim\mathcal H_{X_j}$. For $0<\epsilon<1/2$, maximize
+\[
+ N_m=\norm{L_m\cdots L_1\psi},\qquad L_j\ge (\epsilon/D_j)^{1/q}\id,\qquad \tr_{X_j} L_j^q=1,
+\]
+where each positive $L_j$ acts only on $X_j$ and the trace here is the ordinary trace on that space. A maximizer exists by compactness. Set $v_j=L_j\cdots L_1\psi$, $N_j=\norm{v_j}$, $v_0=\psi$, and $\phi=v_m/N_m$. Denote its prefix marginals by $\sigma_j$.
+
+\begin{lemma}\label{station}
+Each $L_j$ commutes with $\sigma_j$. In a common eigenbasis with eigenvalues $l_u,p_u$ respectively,
+\[
+ l_u^q=\max\{\epsilon/D_j,c_j p_u\},\qquad 1-\epsilon\le c_j\le1.
+\]
+\end{lemma}
+\begin{proof}
+Proceed from $m$ downwards. Write $R=L_m\cdots L_{j+1}$. For every operator $M$ on $X_j$,
+\[
+ \langle\phi|R M R^{-1}|\phi\rangle=\tr(\sigma_j M).
+\]
+Indeed remove the outer conjugations one at a time using commutation already proved on larger prefixes; all enclosed operators are supported there. Thus varying $L_j$ by $\dot L$ gives derivative of $\log N_m$ equal to $\operatorname{Re}\tr(\sigma_j\dot L L_j^{-1})$. Unitary conjugation gives $\dot L=[Y,L_j]$ for arbitrary anti-Hermitian $Y$. In an eigenbasis of $L_j$, each off-diagonal pair contributes
+\[
+ (l_v-l_u)(l_v^{-1}+l_u^{-1})\operatorname{Re}((\sigma_j)_{vu}Y_{uv})\quad(u<v).
+\]
+Hence entries between distinct eigenspaces vanish. In a common basis the derivative in $x_u=l_u^q$ is $q^{-1}\sum_u p_u\dot x_u/x_u$. Moving mass between free coordinates shows $p_u/x_u$ is constant there, and moving mass from a free coordinate to a floor coordinate shows its ratio there is no larger. Some coordinate is free and the common free ratio is positive since $\sum p_u=1$. Its reciprocal is $c_j$; summing the maximum formula proves the bounds.
+\end{proof}
+
+\begin{lemma}\label{energy}
+The optimized vector satisfies $\langle\phi|G|\phi\rangle-E\le ma^2TW$.
+\end{lemma}
+\begin{proof}
+Let $P_j=L_j\cdots L_1$, $P_0=\id$. Since $P_mGP_m^{-1}\phi=E\phi$, telescope the real parts of the expectations of $P_jGP_j^{-1}$ in $\phi$ from $j=0$ to $m$. At step $j$ terms strictly to the right are unchanged, while terms contained in $X_j$ after earlier conjugations give zero change in expectation by Lemma~\ref{station}. A term crossing this cut acts on blocks $j,j+1$, hence earlier filters have not touched it. For such a product $A\otimes F$, use a Schmidt decomposition of $\phi$ diagonalizing $L_j$ on the left. Pairing reversed indices, the real change is
+\[
+ \sum_{u,v}\sqrt{p_up_v}\big[\cosh(\log(l_u/l_v))-1\big]\operatorname{Re}(A_{uv}F_{uv}),
+\]
+where only positive probabilities enter. Lemma~\ref{station} bounds $|\log(l_u/l_v)|$ by $a|\log(p_u/p_v)|/2$. Since $0<a\le1$, the power series gives $\cosh(az)-1\le a^2\cosh z$. Thus the weight is at most $a^2(p_u+p_v)/2$. Row and column Cauchy--Schwarz give a bound $a^2\norm A\norm F$. Summing proves the claim.
+\end{proof}
+
+By \eqref{choice}, \eqref{cost}, Lemma~\ref{energy}, and $G\ge H$, both $\psi$ and $\phi$ have $H$-energy at most $\gamma/64$. Thus each has squared overlap at least $63/64$ with $\Om$, and all measurement probabilities differ from those in $\Om$ by at most $1/8$ (pure-state trace distance). This holds uniformly in the floor. No gap of $G$ is used.
+
+\section{Pinning and entropy}
+Write $S_j=S(\rho_{X_j})$, $S=S_1$ and $h=1+4\sqrt{V_*}$. By \eqref{info} and Chebyshev, in $\Om$ the Schmidt information on each prefix lies in $[S_j-h,S_j+h]$ with probability at least $15/16$. In particular a projector of rank at most $e^{S+h}$ on $X$ has probability at least $13/16$ in $\psi$. The largest Schmidt probability $p$ of $\psi$ there satisfies $p\ge\tfrac12 e^{-S-h}$.
+
+For a corresponding left Schmidt vector $u$, let $Q_j=|u\rangle\langle u|\otimes\id_{X_j\setminus X}$ on $X_j$. Competing filters with $q$-th powers $(1-\epsilon)Q_j/\tr Q_j+\epsilon\id/D_j$ preserve the pinned component and its orthogonal complement. As $\tr Q_j\le e^b$, optimality implies
+\begin{equation}\label{pin}
+ \log N_m^2\ge \log p+ma(\log(1-\epsilon)-b)\ge -S-h-3\log 2-2b.
+\end{equation}
+
+For the reverse bound view $P_m$ on $X_m$ alone. Write $\|\cdot\|_{(r)}$ for the Schatten $r$-norm with unnormalized trace. The choice $q=m$ gives by Schatten H\"older
+\[
+ \|P_m\|_{(1)}\le\prod_{j=1}^m\|L_j\otimes\id_{X_m\setminus X_j}\|_{(m)}
+ =\prod_{j=1}^m(D_m/D_j)^{1/m}=e^{b/2}\le e^b.
+\]
+Let $Q$ project onto the left singular vectors of $P_m$ with singular values strictly greater than $N_m/2$. Its rank on $X_m$ is at most $2e^b/N_m$, and $\norm{(\id-Q)P_m}\le N_m/2$ even after tensoring with the exterior identity. Thus $Q$ has probability at least $3/4$ in $\phi$, hence at least $5/8$ in $\Om$. The typical part of $\rho_{X_m}$ is bounded above by $e^{-S_m+h}\id$ and the remainder has trace at most $1/16$. Thus any rank-$r$ projector has probability at most $1/16+r e^{-S_m+h}$ in $\Om$. Therefore
+\[
+ \tfrac12 e^{S_m-h}\le\operatorname{rank} Q\le 2e^b/N_m,
+ \qquad \log N_m^2\le 2\log 4+2b-2S_m+2h.
+\]
+Since $S_m\ge S-b$ by the entropy triangle inequality, comparison with \eqref{pin} yields $S\le6b+3h+7\log 2$. This also covers the short-remainder case. The complement of any interval is a prefix and a suffix; by purity every suffix has the entropy of a prefix. Subadditivity therefore proves Theorem~\ref{thm} with $C=2(6b+3h+7\log 2)$. \hfill$\square$
+
+\paragraph{Scope.} At $\alpha=3/2$ the majorant in \eqref{rows} has a harmonic tail. The proof gives neither a bound nor a counterexample for $1<\alpha\le3/2$. The replacement depends on the exact ground state and is a variational device, not a ground-state algorithm.
+
+\paragraph{A separate obstruction to block encoding.}
+Let a Hamiltonian on $M$ spins have only one- and two-site terms, with $\sum_{Z\ni i}\norm{h_Z}\le g$ at every site. Let $P$ be its ground projection of arbitrary rank and $\delta>0$ the gap above it. For Hermitian sums $A,B$ of one term per site, each of norm at most one, the double commutator estimate in every unit ground vector gives
+\[
+ \norm{(\id-P)AP}^2\le4gM/\delta,
+ \qquad \norm{[PAP,PBP]}\le 2M+8gM/\delta.
+\]
+Indeed in \eqref{gap} replace the variance by the squared norm outside the ground space; for the second bound insert $P+(\id-P)$ in $P[A,B]P$ and use $\norm{[A,B]}\le2M$. At fixed gap two extensive logical Pauli sums must have axes approaching parallel or antiparallel alignment. A single extensive transition element is not ruled out. For a ground space consisting of just two adjacent central Dicke states with excitation numbers $k,k+1$, the collective raising matrix element $\sqrt{(k+1)(M-k)}$ gives this amplitude for both compressed Pauli sums $X,Y$ along orthogonal axes. Their commutator has norm $2(k+1)(M-k)=\Theta(M^2)$, forcing $\delta=O(1/M)$.
+
+\begin{thebibliography}{9}
+\bibitem{KS} T. Kuwahara and K. Saito, Area law of noncritical ground states in 1D long-range interacting systems, Nature Communications \textbf{11}, 4478 (2020), arXiv:1908.11547.
+\bibitem{Liu} R. Liu, J. Yi, S. Zhou and L. Zou, Entanglement area law and Lieb-Schultz-Mattis theorem in long-range interacting systems, and symmetry-enforced long-range entanglement, arXiv:2405.14929v3.
+\bibitem{filters} OpenAI, A two-dimensional area law from a global spectral gap, September 24, 2026, Sec.~3.2, Eqs.~(3.13)--(3.14). Release preprint, GitHub repository \texttt{openai/math}, commit \texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}.
+\end{thebibliography}
+\end{document}
